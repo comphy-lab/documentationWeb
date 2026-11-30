@@ -337,6 +337,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>
@@ -426,449 +427,368 @@ window.baseDomain = "https://comphy-lab.org/documentationWeb";
                                 
                                 
                 
-                <h1
-                id="test-documentation-lid-driven-cavity-using-dye-injection">Test
-                documentation: Lid driven cavity using dye
-                injection</h1>
-                <p>This repository contains the computational framework
-                and tools for multiphase fluid dynamics simulations
-                based on the Basilisk C framework. The codebase
-                specializes in the simulation and analysis of lid driven
-                cavity flow with dye injection.</p>
-                <h2 id="documentation">Documentation</h2>
-                <p>The full documentation for this project is available
-                at <a
-                href="https://comphy-lab.org/documentationWeb/">comphy-lab.org/documentationWeb/</a>.
-                This website contains detailed explanations of the code,
-                examples, and usage instructions.</p>
-                <h2 id="overview">Overview</h2>
-                <p>The codebase implements a classical lid driven cavity
-                flow problem with dye injection using the Basilisk CFD
-                library with custom implementations for specific dye
-                injection including.</p>
-                <h2 id="repository-structure">Repository Structure</h2>
-                <div class="repository-structure">
-                <ul>
-                <li><strong><a href="basilisk">basilisk/</a></strong> -
-                Local Basilisk checkout (ignored; do not commit)</li>
-                <li><strong><a
-                href="simulationCases">simulationCases/</a></strong> -
-                Test cases for simulation
-                <ul>
-                <li><strong><a
-                href="simulationCases/LidDrivenCavity-Newtonian-dyeInjection.c.html">LidDrivenCavity-Newtonian-dyeInjection.c</a></strong>
-                - Lid-driven cavity with dye injection</li>
-                </ul></li>
-                <li><strong><a href="src-local">src-local/</a></strong>
-                - Custom header files extending Basilisk functionality
-                <ul>
-                <li><strong><a
-                href="src-local/dye-injection.h.html">dye-injection.h</a></strong>
-                - Dye injection for flow visualization</li>
-                </ul></li>
-                <li><strong><a
-                href="postProcess">postProcess/</a></strong> -
-                Project-specific post-processing tools
-                <ul>
-                <li><strong><a
-                href="postProcess/LidDrivenCavity-Newtonian-dyeInjection.ipynb.html">LidDrivenCavity-Newtonian-dyeInjection.ipynb</a></strong>
-                - Jupyter notebook for analysis</li>
-                <li><strong><a
-                href="postProcess/LidDrivenCavity-Newtonian-dyeInjection.py.html">LidDrivenCavity-Newtonian-dyeInjection.py</a></strong>
-                - Python script for post-processing</li>
-                <li><strong><a
-                href="postProcess/Visulization3D.ipynb.html">Visulization3D.ipynb</a></strong>
-                - Jupyter notebook for 3D visualization</li>
-                <li><strong><a
-                href="postProcess/getData-LidDriven.c.html">getData-LidDriven.c</a></strong>
-                - Data extraction utility</li>
-                </ul></li>
-                <li><strong><a href=".github">.github/</a></strong> -
-                Documentation assets, scripts, workflows
-                <ul>
-                <li><strong><a href="docs">docs/</a></strong> -
-                Generated documentation site output</li>
-                </ul></li>
-                <li><strong><a
-                href="runSweepHamilton.sbatch.html">runSweepHamilton.sbatch</a></strong>
-                - HPC batch script for Durham Hamilton cluster</li>
-                <li><strong><a
-                href="runSweepSnellius.sbatch.html">runSweepSnellius.sbatch</a></strong>
-                - HPC batch script for Snellius cluster</li>
-                </ul>
-                </div>
-                <h3 id="src-local-directory">src-local/ Directory</h3>
-                <p>The <a href="src-local"><code>src-local/</code></a>
-                directory contains custom header files that extend the
-                base Basilisk functionality:</p>
-                <ul>
-                <li><a
-                href="src-local/dye-injection.h.html">dye-injection.h</a>:
-                Implements a circular tracer (dye) injection for flow
-                visualization with:
-                <ul>
-                <li>Configurable injection time and position</li>
-                <li>Circular dye region with adjustable radius</li>
-                <li>Integration with Basilisk’s tracer module for
-                advection</li>
-                </ul></li>
-                </ul>
-                <h3 id="postprocess-directory">postProcess/
-                Directory</h3>
-                <p>The <a
-                href="postProcess"><code>postProcess/</code></a>
-                directory provides tools for analyzing and visualizing
-                simulation results:</p>
-                <ul>
-                <li><p><a
-                href="postProcess/LidDrivenCavity-Newtonian-dyeInjection.ipynb">LidDrivenCavity-Newtonian-dyeInjection.ipynb</a>:
-                Jupyter notebook that:</p>
-                <ul>
-                <li>Provides interactive analysis of simulation
-                results</li>
-                <li>Visualizes dye transport in the cavity</li>
-                <li>Contains both code and documentation in a single
-                document</li>
-                <li>Allows for reproducible analysis workflow</li>
-                </ul></li>
-                <li><p><a
-                href="postProcess/LidDrivenCavity-Newtonian-dyeInjection.py.html">LidDrivenCavity-Newtonian-dyeInjection.py</a>:
-                Python script for generating visualizations that:</p>
-                <ul>
-                <li>Processes simulation timesteps in parallel</li>
-                <li>Creates two-panel plots showing dye concentration
-                and velocity magnitude</li>
-                <li>Adds streamlines to visualize flow patterns</li>
-                <li>Uses ‘getData-LidDriven’ utility to extract field
-                data</li>
-                </ul></li>
-                <li><p><a
-                href="postProcess/Visulization3D.ipynb">Visulization3D.ipynb</a>:
-                Jupyter notebook for 3D visualization</p></li>
-                <li><p><a
-                href="postProcess/getData-LidDriven.c.html">getData-LidDriven.c</a>:
-                C utility that extracts and processes numerical data
-                from simulation output files</p></li>
-                </ul>
-                <h3 id="simulationcases-directory">simulationCases/
-                Directory</h3>
-                <p>The <a
-                href="simulationCases"><code>simulationCases/</code></a>
-                directory contains simulation configurations:</p>
-                <ul>
-                <li><a
-                href="simulationCases/LidDrivenCavity-Newtonian-dyeInjection.c.html">LidDrivenCavity-Newtonian-dyeInjection.c</a>:
-                Main simulation case that implements:
-                <ul>
-                <li>Classical lid-driven cavity flow for a Newtonian
-                fluid</li>
-                <li>Configurable Reynolds number (default: Re = 1)</li>
-                <li>Dye injection in the upper center of the cavity at
-                t=0.05</li>
-                <li>Adaptive grid with level 8 refinement</li>
-                <li>Proper boundary conditions for the moving lid and
-                no-slip walls</li>
-                <li>Regular snapshot generation for visualization</li>
-                </ul></li>
-                </ul>
-                <h3 id="hpc-batch-scripts">HPC Batch Scripts</h3>
-                <p>SLURM batch scripts for running parameter sweeps on
-                HPC clusters:</p>
-                <ul>
-                <li><a
-                href="runSweepHamilton.sbatch.html">runSweepHamilton.sbatch</a>:
-                Configured for Durham University’s Hamilton cluster (128
-                cores, OpenMPI)</li>
-                <li><a
-                href="runSweepSnellius.sbatch.html">runSweepSnellius.sbatch</a>:
-                Configured for Snellius cluster (48 cores, OpenMPI
-                5.0.3)</li>
-                </ul>
-                <p>These scripts run Stage 2 (MPI simulation) of
-                parameter sweeps. Stage 1 (restart file generation) must
-                be run locally before submitting to the cluster.</p>
-                <h2 id="getting-started">Getting Started</h2>
-                <h3 id="prerequisites">Prerequisites</h3>
-                <ul>
-                <li>Basilisk C installed (<a
-                href="http://basilisk.fr/src/INSTALL">Installation
-                instructions</a>)</li>
-                <li>C compiler (gcc recommended)</li>
-                <li>Make build system</li>
-                <li>Python 3 with pip for documentation generation (see
-                <code>.github/scripts/requirements.txt</code>)</li>
-                <li>Pandoc for HTML generation used by
-                <code>.github/scripts/generate_docs.py</code></li>
-                <li>Scientific visualization tools (optional: ParaView,
-                Gnuplot, etc.)</li>
-                </ul>
-                <h3 id="installation">Installation</h3>
-                <ol type="1">
-                <li><p>Clone this repository:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/username/comphy-lab.git</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> comphy-lab</span></code></pre></div></div></li>
-                <li><p>Make sure Basilisk is properly installed and the
-                BASILISK environment variable is set.</p></li>
-                <li><p>Install Python dependencies for documentation
-                generation:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> venv .venv</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> .github/scripts/requirements.txt</span></code></pre></div></div></li>
-                <li><p>Compile a test case to verify the setup:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> simulationCases</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> test_name.tst</span></code></pre></div></div></li>
-                </ol>
-                <h2 id="usage">Usage</h2>
-                <h3 id="compiling-simulation-files">Compiling Simulation
-                Files</h3>
-                <p>Basic compilation:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">qcc</span> <span class="at">-autolink</span> file.c <span class="at">-o</span> executable <span class="at">-lm</span></span></code></pre></div></div>
-                <p>Compilation with custom headers:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">qcc</span> <span class="at">-I</span><span class="va">$PWD</span>/src-local <span class="at">-autolink</span> file.c <span class="at">-o</span> executable <span class="at">-lm</span></span></code></pre></div></div>
-                <h3 id="running-simulations">Running Simulations</h3>
-                <p>Run a compiled executable:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./executable</span></span></code></pre></div></div>
-                <p>Execute a specific test case:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> simulationCases <span class="kw">&amp;&amp;</span> <span class="fu">make</span> test_name.tst</span></code></pre></div></div>
-                <h3 id="post-processing">Post-Processing</h3>
-                <p>The <code>postProcess/</code> directory contains
-                tools for post-processing simulation results:</p>
-                <ul>
-                <li><strong>Visualization Generation</strong>: Automated
-                generation of two-panel plots showing:
-                <ul>
-                <li>Dye concentration with coolwarm colormap</li>
-                <li>Velocity magnitude with viridis colormap</li>
-                <li>Streamlines to visualize flow patterns</li>
-                </ul></li>
-                <li><strong>Data Extraction</strong>: Utility to extract
-                numerical data from simulation output files</li>
-                <li><strong>Parallel Processing</strong>: Multi-core
-                processing of simulation timesteps for efficient
-                visualization</li>
-                <li><strong>LaTeX Integration</strong>: Formatted plots
-                with mathematical notation using LaTeX</li>
-                </ul>
-                <h2 id="code-style-guidelines">Code Style
-                Guidelines</h2>
-                <ul>
-                <li><strong>Indentation</strong>: 2 spaces (no
-                tabs)</li>
-                <li><strong>Line length</strong>: 80 characters
-                maximum</li>
-                <li><strong>Documentation</strong>: Use markdown in
-                comments starting with <code>/**</code>. Do not use
-                <code>*</code> in comments.</li>
-                <li><strong>Spacing</strong>: Space after commas, spaces
-                around operators (+, -)</li>
-                <li><strong>Files</strong>: Core functionality in
-                <code>.h</code> headers, tests in <code>.c</code>
-                files</li>
-                <li><strong>Naming</strong>: Snake_case for variables,
-                camelCase for functions</li>
-                <li><strong>Error handling</strong>: Return values with
-                stderr messages</li>
-                </ul>
-                <h2 id="example">Example</h2>
-                <p>Here’s the actual lid-driven cavity flow with dye
-                injection implementation:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&quot;navier-stokes/centered.h&quot;</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&quot;dye-injection.h&quot;</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co">// Constants</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="pp">#define LEVEL   8       </span><span class="co">// Grid refinement level</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="pp">#define MAXDT   (1e-4)  </span><span class="co">// Maximum timestep</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co">// Global variables</span></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> imax <span class="op">=</span> <span class="fl">1e5</span><span class="op">;</span>                   <span class="co">// Maximum iterations</span></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> tmax <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span>                <span class="co">// Maximum simulation time</span></span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> tsnap <span class="op">=</span> <span class="fl">0.01</span><span class="op">;</span>              <span class="co">// Time interval between snapshots</span></span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> end <span class="op">=</span> <span class="fl">2.0</span><span class="op">;</span>                 <span class="co">// End time for simulation</span></span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="co">// Scalar field for convergence check</span></span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>scalar un<span class="op">[];</span>  <span class="co">// Previous x-velocity</span></span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="dt">const</span> face vector muv<span class="op">[]</span> <span class="op">=</span> <span class="op">{</span><span class="fl">1.0</span><span class="op">,</span> <span class="fl">1.0</span><span class="op">};</span>      <span class="co">// Face-centered viscosity field</span></span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span></span>
-<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="co">## Boundary Conditions</span></span>
-<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a><span class="co">*/</span></span>
-<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a><span class="co">// Top moving wall (lid)</span></span>
-<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>u<span class="op">.</span>t<span class="op">[</span>top<span class="op">]</span> <span class="op">=</span> dirichlet<span class="op">(</span><span class="dv">1</span><span class="op">);</span></span>
-<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a><span class="co">// Other no-slip boundaries</span></span>
-<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>u<span class="op">.</span>t<span class="op">[</span>bottom<span class="op">]</span> <span class="op">=</span> dirichlet<span class="op">(</span><span class="dv">0</span><span class="op">);</span></span>
-<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>u<span class="op">.</span>t<span class="op">[</span>left<span class="op">]</span>   <span class="op">=</span> dirichlet<span class="op">(</span><span class="dv">0</span><span class="op">);</span></span>
-<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>u<span class="op">.</span>t<span class="op">[</span>right<span class="op">]</span>  <span class="op">=</span> dirichlet<span class="op">(</span><span class="dv">0</span><span class="op">);</span></span>
-<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span></span>
-<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a><span class="co">## Initialization</span></span>
-<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a><span class="co">*/</span></span>
-<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>event init <span class="op">(</span>t <span class="op">=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Set constant viscosity for Newtonian fluid</span></span>
-<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>  mu <span class="op">=</span> muv<span class="op">;</span></span>
-<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Initialize velocity field</span></span>
-<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a>  foreach<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a>    u<span class="op">.</span>x<span class="op">[]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a>    u<span class="op">.</span>y<span class="op">[]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a>    un<span class="op">[]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a>  dump <span class="op">(</span>file <span class="op">=</span> <span class="st">&quot;start&quot;</span><span class="op">);</span></span>
-<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span></span>
-<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a><span class="co">## Snapshot Generation</span></span>
-<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a><span class="co">Save snapshots at regular intervals for flow visualization</span></span>
-<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a><span class="co">*/</span></span>
-<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a>event writingFiles <span class="op">(</span>t<span class="op">=</span><span class="fl">0.</span><span class="op">;</span> t <span class="op">+=</span> tsnap<span class="op">;</span> t <span class="op">&lt;</span> tmax<span class="op">+</span>tsnap<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a>  <span class="dt">char</span> filename<span class="op">[</span><span class="dv">100</span><span class="op">];</span></span>
-<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a>  sprintf<span class="op">(</span>filename<span class="op">,</span> <span class="st">&quot;intermediate/snapshot-%5.4f&quot;</span><span class="op">,</span> t<span class="op">);</span>  </span>
-<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a>  dump<span class="op">(</span>file<span class="op">=</span>filename<span class="op">);</span></span>
-<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Initialize grid and parameters</span></span>
-<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a>  init_grid<span class="op">(</span><span class="dv">1</span><span class="op">&lt;&lt;</span>LEVEL<span class="op">);</span></span>
-<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a>  L0 <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span></span>
-<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1"></a>  origin<span class="op">(-</span><span class="fl">0.5</span><span class="op">,</span> <span class="op">-</span><span class="fl">0.5</span><span class="op">);</span></span>
-<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1"></a>  DT <span class="op">=</span> MAXDT<span class="op">;</span></span>
-<span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1"></a>  TOLERANCE <span class="op">=</span> <span class="fl">1e-5</span><span class="op">;</span></span>
-<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a>  CFL <span class="op">=</span> <span class="fl">0.25</span><span class="op">;</span></span>
-<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb8-64"><a href="#cb8-64" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Store current velocity for convergence check</span></span>
-<span id="cb8-65"><a href="#cb8-65" aria-hidden="true" tabindex="-1"></a>  foreach<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb8-66"><a href="#cb8-66" aria-hidden="true" tabindex="-1"></a>    un<span class="op">[]</span> <span class="op">=</span> u<span class="op">.</span>x<span class="op">[];</span></span>
-<span id="cb8-67"><a href="#cb8-67" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb8-68"><a href="#cb8-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-69"><a href="#cb8-69" aria-hidden="true" tabindex="-1"></a>  <span class="co">// dye injection parameters</span></span>
-<span id="cb8-70"><a href="#cb8-70" aria-hidden="true" tabindex="-1"></a>  tInjection <span class="op">=</span> <span class="fl">0.05</span><span class="op">;</span>        <span class="co">// Inject the dye after flow is established</span></span>
-<span id="cb8-71"><a href="#cb8-71" aria-hidden="true" tabindex="-1"></a>  xInjection <span class="op">=</span> <span class="fl">0.00</span><span class="op">;</span>        <span class="co">// X position (center of cavity)</span></span>
-<span id="cb8-72"><a href="#cb8-72" aria-hidden="true" tabindex="-1"></a>  yInjection <span class="op">=</span> <span class="fl">0.40</span><span class="op">;</span>        <span class="co">// Y position (upper center of cavity)</span></span>
-<span id="cb8-73"><a href="#cb8-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-74"><a href="#cb8-74" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Create a folder for simulation snapshots</span></span>
-<span id="cb8-75"><a href="#cb8-75" aria-hidden="true" tabindex="-1"></a>  <span class="dt">char</span> comm<span class="op">[</span><span class="dv">80</span><span class="op">];</span></span>
-<span id="cb8-76"><a href="#cb8-76" aria-hidden="true" tabindex="-1"></a>  sprintf <span class="op">(</span>comm<span class="op">,</span> <span class="st">&quot;mkdir -p intermediate&quot;</span><span class="op">);</span></span>
-<span id="cb8-77"><a href="#cb8-77" aria-hidden="true" tabindex="-1"></a>  system<span class="op">(</span>comm<span class="op">);</span></span>
-<span id="cb8-78"><a href="#cb8-78" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb8-79"><a href="#cb8-79" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Run simulation</span></span>
-<span id="cb8-80"><a href="#cb8-80" aria-hidden="true" tabindex="-1"></a>  run<span class="op">();</span></span>
-<span id="cb8-81"><a href="#cb8-81" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-                <h2 id="contributing">Contributing</h2>
-                <ol type="1">
-                <li>Fork the repository</li>
-                <li>Create your feature branch
-                (<code>git checkout -b feature/amazing-feature</code>)</li>
-                <li>Commit your changes
-                (<code>git commit -m 'Add some amazing feature'</code>)</li>
-                <li>Push to the branch
-                (<code>git push origin feature/amazing-feature</code>)</li>
-                <li>Open a Pull Request</li>
-                </ol>
-                <h2 id="reporting-issues-and-feature-requests">Reporting
-                Issues and Feature Requests</h2>
-                <p>We use GitHub Issues to track bugs, feature requests,
-                and example requests for this repository. When creating
-                an issue, please select the appropriate template to help
-                us address your needs efficiently.</p>
-                <h3 id="issue-templates">Issue Templates</h3>
-                <h4 id="bug-report">Bug Report:</h4>
-                <p><a
-                href="https://github.com/comphy-lab/documentationWeb/issues/new?template=bug_report.md">Report
-                here</a></p>
-                <ul>
-                <li>For problems with installation, compilation, or
-                running code. Please include:</li>
-                <li>Detailed description of the issue</li>
-                <li>Your environment (OS, compiler version)</li>
-                <li>Steps to reproduce</li>
-                <li>Expected vs. actual behavior</li>
-                <li>Error messages and logs</li>
-                <li>Code snippets or files that demonstrate the
-                issue</li>
-                </ul>
-                <h4 id="featuretopic-request">Feature/Topic
-                Request:</h4>
-                <p><a
-                href="https://github.com/comphy-lab/documentationWeb/issues/new?template=feature_request.md">Report
-                here</a> - For requesting specific topics or
-                functionality - New examples or tutorials - Additional
-                functionality in the codebase - Improvements to existing
-                materials</p>
-                <h4 id="questiondiscussion">Question/Discussion:</h4>
-                <p><a
-                href="https://github.com/comphy-lab/documentationWeb/issues/new?template=question.md">Report
-                here</a> - For any other questions or discussions</p>
-                <h3 id="how-to-create-an-issue">How to Create an
-                Issue</h3>
-                <ol type="1">
-                <li>Go to the <a
-                href="https://github.com/comphy-lab/documentationWeb/issues">“Issues”
-                tab</a> in the GitHub repository</li>
-                <li>Click the <a
-                href="https://github.com/comphy-lab/documentationWeb/issues/new/choose">“New
-                Issue”</a> button</li>
-                <li>Select the appropriate template from the
-                options</li>
-                <li>Fill in the required information according to the
-                template</li>
-                <li>Add relevant labels if available</li>
-                <li>Submit the issue</li>
-                </ol>
-                <h2 id="license">License</h2>
-                <p>This project is licensed under the <a
-                href="LICENSE">GNU General Public License v3.0</a> - see
-                the LICENSE file for details.</p>
-                <h2 id="acknowledgments">Acknowledgments</h2>
-                <ul>
-                <li>S. Popinet &amp; collaborators, Basilisk C, <a
-                href="http://basilisk.fr">http://basilisk.fr</a> (Last
-                accessed: June 2025) (2013-2025)</li>
-                </ul>
-                <h2 id="generated-documentation">Generated
-                Documentation</h2>
-                <h3 id="root-directory">Root Directory</h3>
-                <ul>
-                <li><a
-                href="default.params.html">default.params</a></li>
-                <li><a
-                href="runSweepHamilton.sbatch.html">runSweepHamilton.sbatch</a></li>
-                <li><a
-                href="runSweepSnellius.sbatch.html">runSweepSnellius.sbatch</a></li>
-                <li><a href="sweep.params.html">sweep.params</a></li>
-                </ul>
-                <h3 id="postprocess">postProcess</h3>
-                <ul>
-                <li><a
-                href="postProcess/LidDrivenCavity-Newtonian-dyeInjection.ipynb.html">postProcess/LidDrivenCavity-Newtonian-dyeInjection.ipynb</a></li>
-                <li><a
-                href="postProcess/LidDrivenCavity-Newtonian-dyeInjection.py.html">postProcess/LidDrivenCavity-Newtonian-dyeInjection.py</a></li>
-                <li><a
-                href="postProcess/Visulization3D.ipynb.html">postProcess/Visulization3D.ipynb</a></li>
-                <li><a
-                href="postProcess/getData-LidDriven.c.html">postProcess/getData-LidDriven.c</a></li>
-                <li><a
-                href="postProcess/getFacets3D.c.html">postProcess/getFacets3D.c</a></li>
-                </ul>
-                <h3 id="simulationcases">simulationCases</h3>
-                <ul>
-                <li><a
-                href="simulationCases/LidDrivenCavity-Newtonian-dyeInjection.c.html">simulationCases/LidDrivenCavity-Newtonian-dyeInjection.c</a></li>
-                <li><a
-                href="simulationCases/Makefile.html">simulationCases/Makefile</a></li>
-                </ul>
-                <h3 id="src-local">src-local</h3>
-                <ul>
-                <li><a
-                href="src-local/dye-injection.h.html">src-local/dye-injection.h</a></li>
-                </ul>
+                <h1 id="test-documentation-lid-driven-cavity-using-dye-injection">Test
+documentation: Lid driven cavity using dye injection</h1>
+<p>This repository contains the computational framework and tools for
+multiphase fluid dynamics simulations based on the Basilisk C framework.
+The codebase specializes in the simulation and analysis of lid driven
+cavity flow with dye injection.</p>
+<h2 id="documentation">Documentation</h2>
+<p>The full documentation for this project is available at <a href="https://comphy-lab.org/documentationWeb/" rel="noopener noreferrer">comphy-lab.org/documentationWeb/</a>.
+This website contains detailed explanations of the code, examples, and
+usage instructions.</p>
+<h2 id="overview">Overview</h2>
+<p>The codebase implements a classical lid driven cavity flow problem
+with dye injection using the Basilisk CFD library with custom
+implementations for specific dye injection including.</p>
+<h2 id="repository-structure">Repository Structure</h2>
+<div class="repository-structure">
+<ul>
+<li><strong><a href="basilisk" rel="noopener noreferrer">basilisk/</a></strong> - Local Basilisk
+checkout (ignored; do not commit)</li>
+<li><strong><a href="simulationCases" rel="noopener noreferrer">simulationCases/</a></strong> -
+Test cases for simulation
+<ul>
+<li><strong><a href="simulationCases/LidDrivenCavity-Newtonian-dyeInjection.c.html" rel="noopener noreferrer">LidDrivenCavity-Newtonian-dyeInjection.c</a></strong>
+- Lid-driven cavity with dye injection</li>
+</ul></li>
+<li><strong><a href="src-local" rel="noopener noreferrer">src-local/</a></strong> - Custom header
+files extending Basilisk functionality
+<ul>
+<li><strong><a href="src-local/dye-injection.h.html" rel="noopener noreferrer">dye-injection.h</a></strong> - Dye
+injection for flow visualization</li>
+</ul></li>
+<li><strong><a href="postProcess" rel="noopener noreferrer">postProcess/</a></strong> -
+Project-specific post-processing tools
+<ul>
+<li><strong><a href="postProcess/LidDrivenCavity-Newtonian-dyeInjection.ipynb.html" rel="noopener noreferrer">LidDrivenCavity-Newtonian-dyeInjection.ipynb</a></strong>
+- Jupyter notebook for analysis</li>
+<li><strong><a href="postProcess/LidDrivenCavity-Newtonian-dyeInjection.py.html" rel="noopener noreferrer">LidDrivenCavity-Newtonian-dyeInjection.py</a></strong>
+- Python script for post-processing</li>
+<li><strong><a href="postProcess/Visulization3D.ipynb.html" rel="noopener noreferrer">Visulization3D.ipynb</a></strong>
+- Jupyter notebook for 3D visualization</li>
+<li><strong><a href="postProcess/getData-LidDriven.c.html" rel="noopener noreferrer">getData-LidDriven.c</a></strong>
+- Data extraction utility</li>
+</ul></li>
+<li><strong><a href=".github" rel="noopener noreferrer">.github/</a></strong> - Documentation
+assets, scripts, workflows
+<ul>
+<li><strong><a href="docs" rel="noopener noreferrer">docs/</a></strong> - Generated documentation
+site output</li>
+</ul></li>
+<li><strong><a href="runSweepHamilton.sbatch.html" rel="noopener noreferrer">runSweepHamilton.sbatch</a></strong>
+- HPC batch script for Durham Hamilton cluster</li>
+<li><strong><a href="runSweepSnellius.sbatch.html" rel="noopener noreferrer">runSweepSnellius.sbatch</a></strong>
+- HPC batch script for Snellius cluster</li>
+</ul>
+</div>
+<h3 id="src-local-directory">src-local/ Directory</h3>
+<p>The <a href="src-local" rel="noopener noreferrer"><code>src-local/</code></a> directory
+contains custom header files that extend the base Basilisk
+functionality:</p>
+<ul>
+<li><a href="src-local/dye-injection.h.html" rel="noopener noreferrer">dye-injection.h</a>: Implements
+a circular tracer (dye) injection for flow visualization with:
+<ul>
+<li>Configurable injection time and position</li>
+<li>Circular dye region with adjustable radius</li>
+<li>Integration with Basilisk’s tracer module for advection</li>
+</ul></li>
+</ul>
+<h3 id="postprocess-directory">postProcess/ Directory</h3>
+<p>The <a href="postProcess" rel="noopener noreferrer"><code>postProcess/</code></a> directory
+provides tools for analyzing and visualizing simulation results:</p>
+<ul>
+<li><p><a href="postProcess/LidDrivenCavity-Newtonian-dyeInjection.ipynb" rel="noopener noreferrer">LidDrivenCavity-Newtonian-dyeInjection.ipynb</a>:
+Jupyter notebook that:</p>
+<ul>
+<li>Provides interactive analysis of simulation results</li>
+<li>Visualizes dye transport in the cavity</li>
+<li>Contains both code and documentation in a single document</li>
+<li>Allows for reproducible analysis workflow</li>
+</ul></li>
+<li><p><a href="postProcess/LidDrivenCavity-Newtonian-dyeInjection.py.html" rel="noopener noreferrer">LidDrivenCavity-Newtonian-dyeInjection.py</a>:
+Python script for generating visualizations that:</p>
+<ul>
+<li>Processes simulation timesteps in parallel</li>
+<li>Creates two-panel plots showing dye concentration and velocity
+magnitude</li>
+<li>Adds streamlines to visualize flow patterns</li>
+<li>Uses ‘getData-LidDriven’ utility to extract field data</li>
+</ul></li>
+<li><p><a href="postProcess/Visulization3D.ipynb" rel="noopener noreferrer">Visulization3D.ipynb</a>:
+Jupyter notebook for 3D visualization</p></li>
+<li><p><a href="postProcess/getData-LidDriven.c.html" rel="noopener noreferrer">getData-LidDriven.c</a>: C
+utility that extracts and processes numerical data from simulation
+output files</p></li>
+</ul>
+<h3 id="simulationcases-directory">simulationCases/ Directory</h3>
+<p>The <a href="simulationCases" rel="noopener noreferrer"><code>simulationCases/</code></a>
+directory contains simulation configurations:</p>
+<ul>
+<li><a href="simulationCases/LidDrivenCavity-Newtonian-dyeInjection.c.html" rel="noopener noreferrer">LidDrivenCavity-Newtonian-dyeInjection.c</a>:
+Main simulation case that implements:
+<ul>
+<li>Classical lid-driven cavity flow for a Newtonian fluid</li>
+<li>Configurable Reynolds number (default: Re = 1)</li>
+<li>Dye injection in the upper center of the cavity at t=0.05</li>
+<li>Adaptive grid with level 8 refinement</li>
+<li>Proper boundary conditions for the moving lid and no-slip walls</li>
+<li>Regular snapshot generation for visualization</li>
+</ul></li>
+</ul>
+<h3 id="hpc-batch-scripts">HPC Batch Scripts</h3>
+<p>SLURM batch scripts for running parameter sweeps on HPC clusters:</p>
+<ul>
+<li><a href="runSweepHamilton.sbatch.html" rel="noopener noreferrer">runSweepHamilton.sbatch</a>:
+Configured for Durham University’s Hamilton cluster (128 cores,
+OpenMPI)</li>
+<li><a href="runSweepSnellius.sbatch.html" rel="noopener noreferrer">runSweepSnellius.sbatch</a>:
+Configured for Snellius cluster (48 cores, OpenMPI 5.0.3)</li>
+</ul>
+<p>These scripts run Stage 2 (MPI simulation) of parameter sweeps. Stage
+1 (restart file generation) must be run locally before submitting to the
+cluster.</p>
+<h2 id="getting-started">Getting Started</h2>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li>Basilisk C installed (<a href="http://basilisk.fr/src/INSTALL" rel="noopener noreferrer">Installation
+instructions</a>)</li>
+<li>C compiler (gcc recommended)</li>
+<li>Make build system</li>
+<li>Python 3 with pip for documentation generation (see
+<code>.github/scripts/requirements.txt</code>)</li>
+<li>Pandoc for HTML generation used by
+<code>.github/scripts/generate_docs.py</code></li>
+<li>Scientific visualization tools (optional: ParaView, Gnuplot,
+etc.)</li>
+</ul>
+<h3 id="installation">Installation</h3>
+<ol type="1">
+<li><p>Clone this repository:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="fu">git</span> clone https://github.com/username/comphy-lab.git</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="bu">cd</span> comphy-lab</span></code></pre></div></div></li>
+<li><p>Make sure Basilisk is properly installed and the BASILISK
+environment variable is set.</p></li>
+<li><p>Install Python dependencies for documentation generation:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">python3</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">pip</span> install <span class="at">-r</span> .github/scripts/requirements.txt</span></code></pre></div></div></li>
+<li><p>Compile a test case to verify the setup:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="bu">cd</span> simulationCases</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="fu">make</span> test_name.tst</span></code></pre></div></div></li>
+</ol>
+<h2 id="usage">Usage</h2>
+<h3 id="compiling-simulation-files">Compiling Simulation Files</h3>
+<p>Basic compilation:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">qcc</span> <span class="at">-autolink</span> file.c <span class="at">-o</span> executable <span class="at">-lm</span></span></code></pre></div></div>
+<p>Compilation with custom headers:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">qcc</span> <span class="at">-I</span><span class="va">$PWD</span>/src-local <span class="at">-autolink</span> file.c <span class="at">-o</span> executable <span class="at">-lm</span></span></code></pre></div></div>
+<h3 id="running-simulations">Running Simulations</h3>
+<p>Run a compiled executable:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">./executable</span></span></code></pre></div></div>
+<p>Execute a specific test case:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="bu">cd</span> simulationCases <span class="kw">&amp;&amp;</span> <span class="fu">make</span> test_name.tst</span></code></pre></div></div>
+<h3 id="post-processing">Post-Processing</h3>
+<p>The <code>postProcess/</code> directory contains tools for
+post-processing simulation results:</p>
+<ul>
+<li><strong>Visualization Generation</strong>: Automated generation of
+two-panel plots showing:
+<ul>
+<li>Dye concentration with coolwarm colormap</li>
+<li>Velocity magnitude with viridis colormap</li>
+<li>Streamlines to visualize flow patterns</li>
+</ul></li>
+<li><strong>Data Extraction</strong>: Utility to extract numerical data
+from simulation output files</li>
+<li><strong>Parallel Processing</strong>: Multi-core processing of
+simulation timesteps for efficient visualization</li>
+<li><strong>LaTeX Integration</strong>: Formatted plots with
+mathematical notation using LaTeX</li>
+</ul>
+<h2 id="code-style-guidelines">Code Style Guidelines</h2>
+<ul>
+<li><strong>Indentation</strong>: 2 spaces (no tabs)</li>
+<li><strong>Line length</strong>: 80 characters maximum</li>
+<li><strong>Documentation</strong>: Use markdown in comments starting
+with <code>/**</code>. Do not use <code>*</code> in comments.</li>
+<li><strong>Spacing</strong>: Space after commas, spaces around
+operators (+, -)</li>
+<li><strong>Files</strong>: Core functionality in <code>.h</code>
+headers, tests in <code>.c</code> files</li>
+<li><strong>Naming</strong>: Snake_case for variables, camelCase for
+functions</li>
+<li><strong>Error handling</strong>: Return values with stderr
+messages</li>
+</ul>
+<h2 id="example">Example</h2>
+<p>Here’s the actual lid-driven cavity flow with dye injection
+implementation:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><span class="im">"navier-stokes/centered.h"</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><span class="im">"dye-injection.h"</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">// Constants</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#define LEVEL   </span><span class="dv">8</span><span class="pp">       </span><span class="co">// Grid refinement level</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#define MAXDT   </span><span class="op">(</span><span class="fl">1e-4</span><span class="op">)</span><span class="pp">  </span><span class="co">// Maximum timestep</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">// Global variables</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">int</span> imax <span class="op">=</span> <span class="fl">1e5</span><span class="op">;</span>                   <span class="co">// Maximum iterations</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">double</span> tmax <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span>                <span class="co">// Maximum simulation time</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">double</span> tsnap <span class="op">=</span> <span class="fl">0.01</span><span class="op">;</span>              <span class="co">// Time interval between snapshots</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">double</span> end <span class="op">=</span> <span class="fl">2.0</span><span class="op">;</span>                 <span class="co">// End time for simulation</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">// Scalar field for convergence check</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>scalar un<span class="op">[];</span>  <span class="co">// Previous x-velocity</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">const</span> face vector muv<span class="op">[]</span> <span class="op">=</span> <span class="op">{</span><span class="fl">1.0</span><span class="op">,</span> <span class="fl">1.0</span><span class="op">};</span>      <span class="co">// Face-centered viscosity field</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">/**</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">## Boundary Conditions</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">*/</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">// Top moving wall (lid)</span></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>u<span class="op">.</span>t<span class="op">[</span>top<span class="op">]</span> <span class="op">=</span> dirichlet<span class="op">(</span><span class="dv">1</span><span class="op">);</span></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">// Other no-slip boundaries</span></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>u<span class="op">.</span>t<span class="op">[</span>bottom<span class="op">]</span> <span class="op">=</span> dirichlet<span class="op">(</span><span class="dv">0</span><span class="op">);</span></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>u<span class="op">.</span>t<span class="op">[</span>left<span class="op">]</span>   <span class="op">=</span> dirichlet<span class="op">(</span><span class="dv">0</span><span class="op">);</span></span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>u<span class="op">.</span>t<span class="op">[</span>right<span class="op">]</span>  <span class="op">=</span> dirichlet<span class="op">(</span><span class="dv">0</span><span class="op">);</span></span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">/**</span></span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">## Initialization</span></span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">*/</span></span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>event init <span class="op">(</span>t <span class="op">=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="co">// Set constant viscosity for Newtonian fluid</span></span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  mu <span class="op">=</span> muv<span class="op">;</span></span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  </span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="co">// Initialize velocity field</span></span>
+<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  foreach<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    u<span class="op">.</span>x<span class="op">[]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    u<span class="op">.</span>y<span class="op">[]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    un<span class="op">[]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">}</span></span>
+<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  </span>
+<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  dump <span class="op">(</span>file <span class="op">=</span> <span class="st">"start"</span><span class="op">);</span></span>
+<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span>
+<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">/**</span></span>
+<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">## Snapshot Generation</span></span>
+<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">Save snapshots at regular intervals for flow visualization</span></span>
+<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">*/</span></span>
+<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>event writingFiles <span class="op">(</span>t<span class="op">=</span><span class="fl">0.</span><span class="op">;</span> t <span class="op">+=</span> tsnap<span class="op">;</span> t <span class="op">&lt;</span> tmax<span class="op">+</span>tsnap<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="dt">char</span> filename<span class="op">[</span><span class="dv">100</span><span class="op">];</span></span>
+<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  sprintf<span class="op">(</span>filename<span class="op">,</span> <span class="st">"intermediate/snapshot-</span><span class="sc">%5.4f</span><span class="st">"</span><span class="op">,</span> t<span class="op">);</span>  </span>
+<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  dump<span class="op">(</span>file<span class="op">=</span>filename<span class="op">);</span></span>
+<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span>
+<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="co">// Initialize grid and parameters</span></span>
+<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  init_grid<span class="op">(</span><span class="dv">1</span><span class="op">&lt;&lt;</span>LEVEL<span class="op">);</span></span>
+<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  L0 <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span></span>
+<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  origin<span class="op">(-</span><span class="fl">0.5</span><span class="op">,</span> <span class="op">-</span><span class="fl">0.5</span><span class="op">);</span></span>
+<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  DT <span class="op">=</span> MAXDT<span class="op">;</span></span>
+<span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  TOLERANCE <span class="op">=</span> <span class="fl">1e-5</span><span class="op">;</span></span>
+<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  CFL <span class="op">=</span> <span class="fl">0.25</span><span class="op">;</span></span>
+<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  </span>
+<span id="cb8-64"><a href="#cb8-64" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="co">// Store current velocity for convergence check</span></span>
+<span id="cb8-65"><a href="#cb8-65" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  foreach<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb8-66"><a href="#cb8-66" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    un<span class="op">[]</span> <span class="op">=</span> u<span class="op">.</span>x<span class="op">[];</span></span>
+<span id="cb8-67"><a href="#cb8-67" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">}</span></span>
+<span id="cb8-68"><a href="#cb8-68" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb8-69"><a href="#cb8-69" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="co">// dye injection parameters</span></span>
+<span id="cb8-70"><a href="#cb8-70" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  tInjection <span class="op">=</span> <span class="fl">0.05</span><span class="op">;</span>        <span class="co">// Inject the dye after flow is established</span></span>
+<span id="cb8-71"><a href="#cb8-71" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  xInjection <span class="op">=</span> <span class="fl">0.00</span><span class="op">;</span>        <span class="co">// X position (center of cavity)</span></span>
+<span id="cb8-72"><a href="#cb8-72" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  yInjection <span class="op">=</span> <span class="fl">0.40</span><span class="op">;</span>        <span class="co">// Y position (upper center of cavity)</span></span>
+<span id="cb8-73"><a href="#cb8-73" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb8-74"><a href="#cb8-74" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="co">// Create a folder for simulation snapshots</span></span>
+<span id="cb8-75"><a href="#cb8-75" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="dt">char</span> comm<span class="op">[</span><span class="dv">80</span><span class="op">];</span></span>
+<span id="cb8-76"><a href="#cb8-76" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  sprintf <span class="op">(</span>comm<span class="op">,</span> <span class="st">"mkdir -p intermediate"</span><span class="op">);</span></span>
+<span id="cb8-77"><a href="#cb8-77" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  system<span class="op">(</span>comm<span class="op">);</span></span>
+<span id="cb8-78"><a href="#cb8-78" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  </span>
+<span id="cb8-79"><a href="#cb8-79" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="co">// Run simulation</span></span>
+<span id="cb8-80"><a href="#cb8-80" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  run<span class="op">();</span></span>
+<span id="cb8-81"><a href="#cb8-81" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
+<h2 id="contributing">Contributing</h2>
+<ol type="1">
+<li>Fork the repository</li>
+<li>Create your feature branch
+(<code>git checkout -b feature/amazing-feature</code>)</li>
+<li>Commit your changes
+(<code>git commit -m 'Add some amazing feature'</code>)</li>
+<li>Push to the branch
+(<code>git push origin feature/amazing-feature</code>)</li>
+<li>Open a Pull Request</li>
+</ol>
+<h2 id="reporting-issues-and-feature-requests">Reporting Issues and
+Feature Requests</h2>
+<p>We use GitHub Issues to track bugs, feature requests, and example
+requests for this repository. When creating an issue, please select the
+appropriate template to help us address your needs efficiently.</p>
+<h3 id="issue-templates">Issue Templates</h3>
+<h4 id="bug-report">Bug Report:</h4>
+<p><a href="https://github.com/comphy-lab/documentationWeb/issues/new?template=bug_report.md" rel="noopener noreferrer">Report
+here</a></p>
+<ul>
+<li>For problems with installation, compilation, or running code. Please
+include:</li>
+<li>Detailed description of the issue</li>
+<li>Your environment (OS, compiler version)</li>
+<li>Steps to reproduce</li>
+<li>Expected vs.&nbsp;actual behavior</li>
+<li>Error messages and logs</li>
+<li>Code snippets or files that demonstrate the issue</li>
+</ul>
+<h4 id="featuretopic-request">Feature/Topic Request:</h4>
+<p><a href="https://github.com/comphy-lab/documentationWeb/issues/new?template=feature_request.md" rel="noopener noreferrer">Report
+here</a> - For requesting specific topics or functionality - New
+examples or tutorials - Additional functionality in the codebase -
+Improvements to existing materials</p>
+<h4 id="questiondiscussion">Question/Discussion:</h4>
+<p><a href="https://github.com/comphy-lab/documentationWeb/issues/new?template=question.md" rel="noopener noreferrer">Report
+here</a> - For any other questions or discussions</p>
+<h3 id="how-to-create-an-issue">How to Create an Issue</h3>
+<ol type="1">
+<li>Go to the <a href="https://github.com/comphy-lab/documentationWeb/issues" rel="noopener noreferrer">“Issues”
+tab</a> in the GitHub repository</li>
+<li>Click the <a href="https://github.com/comphy-lab/documentationWeb/issues/new/choose" rel="noopener noreferrer">“New
+Issue”</a> button</li>
+<li>Select the appropriate template from the options</li>
+<li>Fill in the required information according to the template</li>
+<li>Add relevant labels if available</li>
+<li>Submit the issue</li>
+</ol>
+<h2 id="license">License</h2>
+<p>This project is licensed under the <a href="LICENSE" rel="noopener noreferrer">GNU General
+Public License v3.0</a> - see the LICENSE file for details.</p>
+<h2 id="acknowledgments">Acknowledgments</h2>
+<ul>
+<li>S. Popinet &amp; collaborators, Basilisk C, <a href="http://basilisk.fr" rel="noopener noreferrer">http://basilisk.fr</a> (Last accessed: June
+2025) (2013-2025)</li>
+</ul>
+<h2 id="generated-documentation">Generated Documentation</h2>
+<h3 id="root-directory">Root Directory</h3>
+<ul>
+<li><a href="default.params.html" rel="noopener noreferrer">default.params</a></li>
+<li><a href="runSweepHamilton.sbatch.html" rel="noopener noreferrer">runSweepHamilton.sbatch</a></li>
+<li><a href="runSweepSnellius.sbatch.html" rel="noopener noreferrer">runSweepSnellius.sbatch</a></li>
+<li><a href="sweep.params.html" rel="noopener noreferrer">sweep.params</a></li>
+</ul>
+<h3 id="postprocess">postProcess</h3>
+<ul>
+<li><a href="postProcess/LidDrivenCavity-Newtonian-dyeInjection.ipynb.html" rel="noopener noreferrer">postProcess/LidDrivenCavity-Newtonian-dyeInjection.ipynb</a></li>
+<li><a href="postProcess/LidDrivenCavity-Newtonian-dyeInjection.py.html" rel="noopener noreferrer">postProcess/LidDrivenCavity-Newtonian-dyeInjection.py</a></li>
+<li><a href="postProcess/Visulization3D.ipynb.html" rel="noopener noreferrer">postProcess/Visulization3D.ipynb</a></li>
+<li><a href="postProcess/getData-LidDriven.c.html" rel="noopener noreferrer">postProcess/getData-LidDriven.c</a></li>
+<li><a href="postProcess/getFacets3D.c.html" rel="noopener noreferrer">postProcess/getFacets3D.c</a></li>
+</ul>
+<h3 id="simulationcases">simulationCases</h3>
+<ul>
+<li><a href="simulationCases/LidDrivenCavity-Newtonian-dyeInjection.c.html" rel="noopener noreferrer">simulationCases/LidDrivenCavity-Newtonian-dyeInjection.c</a></li>
+<li><a href="simulationCases/Makefile.html" rel="noopener noreferrer">simulationCases/Makefile</a></li>
+</ul>
+<h3 id="src-local">src-local</h3>
+<ul>
+<li><a href="src-local/dye-injection.h.html" rel="noopener noreferrer">src-local/dye-injection.h</a></li>
+</ul>
+
             </div>
         </main>
 
